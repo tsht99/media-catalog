@@ -6,7 +6,7 @@ const ratingSchema = z
   .min(1)
   .max(3);
 
-const titleInputSchema = z.string().trim().min(1, 'タイトルは必須です');
+export const titleInputSchema = z.string().trim().min(1, 'タイトルは必須です');
 
 export const workInputSchema = z
   .object({

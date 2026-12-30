@@ -7,6 +7,8 @@ import {
 } from './schema';
 import { sortByCreatedAtDesc } from './search';
 
+export class WorkNotFoundError extends Error {}
+
 export async function listWorks(): Promise<WorkRecord[]> {
   return sortByCreatedAtDesc(await db.works.toArray());
 }
