@@ -1,4 +1,5 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreDependencies": ["lefthook"]
+  "ignoreDependencies": ["lefthook"],
+  "entry": ["src/lib/data/works.ts"]
 }
