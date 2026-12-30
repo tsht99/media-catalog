@@ -1,0 +1,12 @@
+node_modules/
+
+build/
+.svelte-kit/
+
+.env
+.env.*
+!.env.example
+
+media-catalog-backup*.json
+
+.DS_Store
