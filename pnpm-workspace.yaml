@@ -1,1 +1,3 @@
 saveExact: true
+allowBuilds:
+  'lefthook@2.3.3': true
