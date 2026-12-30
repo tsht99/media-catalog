@@ -1,15 +1,58 @@
 <script lang="ts">
+  import { Alert } from 'flowbite-svelte';
+  import { PenOutline, TrashBinOutline } from 'flowbite-svelte-icons';
+
+  import { workErrorMessage } from '#lib/components/work-error-message.js';
   import WorkListLink from '#lib/components/WorkListLink.svelte';
+  import { deleteWork } from '#lib/data/works.js';
+  import { goto } from '$app/navigation';
+  import { resolve } from '$app/paths';
 
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
   const work = $derived(data.work);
+
+  let isDeleting = $state(false);
+  let deleteErrorMessage = $state('');
+
+  async function handleDelete() {
+    if (isDeleting) return;
+    if (!confirm('この作品を削除しますか？')) return;
+    isDeleting = true;
+    deleteErrorMessage = '';
+    let deleted = false;
+    try {
+      await deleteWork(work.id);
+      deleted = true;
+      await goto(resolve('/works'), { replace: true });
+    } catch (error) {
+      deleteErrorMessage = workErrorMessage('削除', error, deleted);
+    } finally {
+      isDeleting = false;
+    }
+  }
 </script>
 
 <div class="mb-4 flex items-center gap-2">
   <WorkListLink />
   <h1 class="flex-1 text-lg font-bold">詳細</h1>
+  <div class="flex items-center gap-1">
+    <a
+      href={resolve('/works/[id]/edit', { id: work.id })}
+      class="flex h-10 w-10 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100"
+    >
+      <PenOutline class="h-5 w-5" />
+    </a>
+    <button
+      type="button"
+      class="ml-2 flex h-10 w-10 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 disabled:opacity-50"
+      disabled={isDeleting}
+      onclick={handleDelete}
+    >
+      <TrashBinOutline class="h-5 w-5" />
+    </button>
+  </div>
 </div>
 
 <div class="mb-6">
@@ -38,3 +81,7 @@
     </div>
   {/if}
 </div>
+
+{#if deleteErrorMessage}
+  <Alert color="red" class="mb-4">{deleteErrorMessage}</Alert>
+{/if}
