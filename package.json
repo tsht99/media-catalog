@@ -23,7 +23,11 @@
     "lint:fix": "eslint . --fix",
     "knip": "knip",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "quality": "pnpm format:check && pnpm textlint && pnpm lint && pnpm knip && pnpm typecheck"
+    "test:unit": "vitest run --project unit --passWithNoTests",
+    "test:integration": "vitest run --project integration --passWithNoTests",
+    "test:system": "playwright test --pass-with-no-tests",
+    "test": "pnpm test:unit && pnpm test:integration && pnpm test:system",
+    "quality": "pnpm format:check && pnpm textlint && pnpm lint && pnpm knip && pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "@tanstack/svelte-form": "1.33.6",
@@ -37,6 +41,7 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
     "@sveltejs/adapter-static": "4.0.2",
     "@sveltejs/kit": "3.7.0",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
@@ -46,6 +51,7 @@
     "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-svelte": "3.24.1",
     "globals": "17.15.1",
+    "jsdom": "31.3.0",
     "knip": "6.59.0",
     "lefthook": "2.3.3",
     "prettier": "3.10.3",
@@ -60,6 +66,7 @@
     "textlint-rule-ja-space-between-half-and-full-width": "3.1.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.79.0",
-    "vite": "8.4.6"
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
   }
 }

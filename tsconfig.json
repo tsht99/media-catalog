@@ -1,6 +1,6 @@
 {
   "extends": "$app/tsconfig",
-  "include": ["src", "*"],
+  "include": ["src", "tests", "*"],
   "exclude": ["node_modules", "build", ".svelte-kit"],
   "compilerOptions": {
     "strict": true
