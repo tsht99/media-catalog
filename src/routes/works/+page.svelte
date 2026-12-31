@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Alert, Search, Select } from 'flowbite-svelte';
-  import { PlusOutline } from 'flowbite-svelte-icons';
+  import { CogOutline, PlusOutline } from 'flowbite-svelte-icons';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
 
   import {
@@ -59,6 +59,12 @@
     class="flex h-11 w-11 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100"
   >
     <PlusOutline class="h-6 w-6" />
+  </a>
+  <a
+    href={resolve('/settings')}
+    class="flex h-11 w-11 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100"
+  >
+    <CogOutline class="h-6 w-6" />
   </a>
 </div>
 
